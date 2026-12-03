@@ -290,7 +290,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--or);box-
       <dl class="details">
         <div><dt>Phone</dt><dd><a href="tel:+211981281414">+211 981 281 414</a></dd></div>
         <div><dt>WhatsApp</dt><dd><a href="https://wa.me/211981281414" target="_blank" rel="noopener">+211 981 281 414</a></dd></div>
-        <div><dt>Email</dt><dd><a href="mailto:tlgsouthsufan@gmail.com">tlgsouthsufan@gmail.com</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:TLGsouthsudan@gmail.com">TLGsouthsudan@gmail.com</a></dd></div>
         <div><dt>Office</dt><dd>Medan Focus, Rock City Road, Juba, South Sudan</dd></div>
         <div><dt>Registration</dt><dd>TLG South Sudan, company registration COY-QPHDD7P</dd></div>
       </dl>
@@ -341,7 +341,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--or);box-
     <div><a class="brand" href="#home" aria-label="TLG home"><img src="img/logo.png" alt="TLG" width="200" height="97"></a><p style="margin:0;max-width:36ch">General trading and business services for corporate clients, government agencies and NGOs in Juba, South Sudan.</p></div>
     <div><b>Services</b><a href="#supply">Trading and Supply</a><a href="#events">Branding and Events</a><a href="#logistics">Freight and Logistics</a><a href="#consultancy">Business Consultancy</a></div>
     <div><b>Company</b><a href="#about">About TLG</a><a href="#sectors">Who we serve</a><a href="#why">Why TLG</a><a href="#contact">Contact</a></div>
-    <div><b>Contact</b><a href="tel:+211981281414">+211 981 281 414</a><a href="https://wa.me/211981281414" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:tlgsouthsufan@gmail.com">tlgsouthsufan@gmail.com</a><span style="display:block;padding-top:4px">Medan Focus, Rock City Road, Juba</span></div>
+    <div><b>Contact</b><a href="tel:+211981281414">+211 981 281 414</a><a href="https://wa.me/211981281414" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:TLGsouthsudan@gmail.com">TLGsouthsudan@gmail.com</a><span style="display:block;padding-top:4px">Medan Focus, Rock City Road, Juba</span></div>
     <div class="base"><span>© <span id="yr">2026</span> TLG South Sudan · Company registration COY-QPHDD7P</span><span>We consult. | We brand. | We build.</span></div>
   </div>
 </footer>
@@ -424,7 +424,7 @@ f.addEventListener("submit",async e=>{
   body=`Service: ${v("f-svc")}\nName: ${v("f-name")}\nOrganisation: ${v("f-org")||"-"}\nEmail: ${v("f-email")}\nPhone: ${v("f-phone")||"-"}\n\nRequirement:\n${v("f-msg")}`;
   const label=send.innerHTML;send.disabled=true;send.textContent="Sending…";
   try{
-    const r=await fetch("https://formsubmit.co/ajax/tlgsouthsufan@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+    const r=await fetch("https://formsubmit.co/ajax/TLGsouthsudan@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
       body:JSON.stringify({_subject:"New website enquiry: "+v("f-svc"),_template:"table",_replyto:v("f-email"),_honey:"",
         Name:v("f-name"),Organisation:v("f-org")||"-",Email:v("f-email"),Phone:v("f-phone")||"-",Service:v("f-svc"),Requirement:v("f-msg")})});
     const j=await r.json().catch(()=>({}));
@@ -433,13 +433,13 @@ f.addEventListener("submit",async e=>{
     ok.classList.add("on");ok.focus({preventScroll:true});ok.scrollIntoView({block:"nearest",behavior:"smooth"});
   }catch(x){
     document.getElementById("out-txt").textContent=body;
-    document.getElementById("out-mail").href="mailto:tlgsouthsufan@gmail.com?subject="+encodeURIComponent("Enquiry: "+v("f-svc"))+"&body="+encodeURIComponent(body);
+    document.getElementById("out-mail").href="mailto:TLGsouthsudan@gmail.com?subject="+encodeURIComponent("Enquiry: "+v("f-svc"))+"&body="+encodeURIComponent(body);
     document.getElementById("out-wa").href="https://wa.me/211981281414?text="+encodeURIComponent("Enquiry for TLG\n\n"+body);
     out.classList.add("on");out.scrollIntoView({block:"nearest",behavior:"smooth"});
   }finally{send.disabled=false;send.innerHTML=label}
 });
 const cp=document.getElementById("out-copy");
-cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("To: tlgsouthsufan@gmail.com\n\n"+body);cp.textContent="Copied"}catch(e){cp.textContent="Select the text above to copy"}setTimeout(()=>cp.textContent="Copy text",2500)});
+cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("To: TLGsouthsudan@gmail.com\n\n"+body);cp.textContent="Copied"}catch(e){cp.textContent="Select the text above to copy"}setTimeout(()=>cp.textContent="Copy text",2500)});
 }
 </script>
 </body>
