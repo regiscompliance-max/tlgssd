@@ -273,6 +273,7 @@ label{display:grid;gap:7px;font-weight:500;font-size:14px;color:var(--head)}
 input,select,textarea{font:16px Inter,sans-serif;padding:13px 14px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);min-height:50px;width:100%;transition:border-color .2s}
 textarea{min-height:150px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 3px rgba(194,105,42,.18)}
+.ok{display:none;gap:14px;align-items:flex-start;background:var(--bg);border-left:3px solid #1f8f4e;padding:18px;font-size:15px}.ok.on{display:flex}.ok b{display:block;color:var(--head);margin-bottom:4px}.ok span{color:var(--mute)}.ok svg{flex:none}
 .out{display:none;background:var(--bg);border-left:3px solid var(--or);padding:18px;font-size:15px}
 .out.on{display:block}.out pre{white-space:pre-wrap;font:14px/1.55 Inter,sans-serif;margin:12px 0;max-height:220px;overflow:auto;color:var(--mute)}
 .out .acts{display:flex;gap:10px;flex-wrap:wrap}
@@ -311,10 +312,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--or);box-
           </select>
         </label>
         <label>Your requirement<textarea id="f-msg" placeholder="What you need, quantities or scope, timing and location" required></textarea></label>
+        <input type="text" id="f-hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <p id="f-err" role="alert" style="color:#b4441b;margin:0;font-size:14.5px"></p>
-        <div><button class="btn or" type="submit">Prepare my enquiry <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button></div>
+        <div><button class="btn or" type="submit" id="f-send">Send enquiry <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button></div>
+        <div class="ok" id="ok" role="status" tabindex="-1"><svg viewBox="0 0 32 32" width="34" height="34" fill="none" stroke="#1f8f4e" stroke-width="2"><circle cx="16" cy="16" r="13"/><path d="M10 16.5l4 4 8-9"/></svg><div><b>Thank you, your enquiry has been sent to TLG.</b><span>We will reply to the email address you gave. For anything urgent, call or WhatsApp +211 981 281 414.</span></div></div>
         <div class="out" id="out" aria-live="polite">
-          <b>Your enquiry is ready.</b> Send it to TLG by email or WhatsApp, or copy the text into a message.
+          <b>We could not send your enquiry just now.</b> Please send it to TLG by email or WhatsApp instead, or copy the text into a message.
           <pre id="out-txt"></pre>
           <div class="acts"><a class="btn or" id="out-mail" href="#">Open in email</a><a class="btn or" id="out-wa" href="#" target="_blank" rel="noopener" style="background:#1f8f4e">Send on WhatsApp</a><button class="btn line" type="button" id="out-copy">Copy text</button></div>
         </div>
@@ -411,16 +414,29 @@ if(secIO)document.querySelectorAll("section[id]").forEach(s=>secIO.observe(s));
 const f=document.getElementById("enq"),out=document.getElementById("out"),err=document.getElementById("f-err");
 const v=id=>document.getElementById(id).value.trim();
 let body="";
-f.addEventListener("submit",e=>{
+const send=document.getElementById("f-send"),ok=document.getElementById("ok");
+f.addEventListener("submit",async e=>{
   e.preventDefault();
   const miss=[];if(!v("f-name"))miss.push("your name");if(!/^\S+@\S+\.\S+$/.test(v("f-email")))miss.push("a valid email");if(!v("f-msg"))miss.push("your requirement");
-  if(miss.length){err.textContent="Please add "+miss.join(", ")+".";out.classList.remove("on");return}
-  err.textContent="";
+  if(miss.length){err.textContent="Please add "+miss.join(", ")+".";return}
+  err.textContent="";out.classList.remove("on");ok.classList.remove("on");
+  if(v("f-hp"))return;
   body=`Service: ${v("f-svc")}\nName: ${v("f-name")}\nOrganisation: ${v("f-org")||"-"}\nEmail: ${v("f-email")}\nPhone: ${v("f-phone")||"-"}\n\nRequirement:\n${v("f-msg")}`;
-  document.getElementById("out-txt").textContent=body;
-  document.getElementById("out-mail").href="mailto:tlgsouthsufan@gmail.com?subject="+encodeURIComponent("Enquiry: "+v("f-svc"))+"&body="+encodeURIComponent(body);
-  document.getElementById("out-wa").href="https://wa.me/211981281414?text="+encodeURIComponent("Enquiry for TLG\n\n"+body);
-  out.classList.add("on");out.scrollIntoView({block:"nearest",behavior:"smooth"});
+  const label=send.innerHTML;send.disabled=true;send.textContent="Sending…";
+  try{
+    const r=await fetch("https://formsubmit.co/ajax/tlgsouthsufan@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({_subject:"New website enquiry: "+v("f-svc"),_template:"table",_replyto:v("f-email"),_honey:"",
+        Name:v("f-name"),Organisation:v("f-org")||"-",Email:v("f-email"),Phone:v("f-phone")||"-",Service:v("f-svc"),Requirement:v("f-msg")})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)!=="true")throw new Error(j.message||"Failed");
+    f.querySelectorAll("input:not([type=hidden]),textarea").forEach(x=>x.value="");
+    ok.classList.add("on");ok.focus({preventScroll:true});ok.scrollIntoView({block:"nearest",behavior:"smooth"});
+  }catch(x){
+    document.getElementById("out-txt").textContent=body;
+    document.getElementById("out-mail").href="mailto:tlgsouthsufan@gmail.com?subject="+encodeURIComponent("Enquiry: "+v("f-svc"))+"&body="+encodeURIComponent(body);
+    document.getElementById("out-wa").href="https://wa.me/211981281414?text="+encodeURIComponent("Enquiry for TLG\n\n"+body);
+    out.classList.add("on");out.scrollIntoView({block:"nearest",behavior:"smooth"});
+  }finally{send.disabled=false;send.innerHTML=label}
 });
 const cp=document.getElementById("out-copy");
 cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("To: tlgsouthsufan@gmail.com\n\n"+body);cp.textContent="Copied"}catch(e){cp.textContent="Select the text above to copy"}setTimeout(()=>cp.textContent="Copy text",2500)});
